@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AD FORMATS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0 20px;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #00f2ea, #69f9a1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #00f2ea, #69f9a1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(0, 242, 234, 0.3);
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #a0a0a0;
+            margin-bottom: 40px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .option-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 242, 234, 0.2);
+            border-color: rgba(0, 242, 234, 0.3);
+        }
+
+        .option-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(45deg, #00f2ea, #69f9a1);
+        }
+
+        .option-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #00f2ea, #69f9a1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .option-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .option-description {
+            color: #b0b0b0;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, #00f2ea, #69f9a1);
+            color: #000000;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 242, 234, 0.3);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 242, 234, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0 20px;
+            color: #707070;
+            font-size: 14px;
+            margin-top: 60px;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 242, 234, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(0, 242, 234, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 242, 234, 0);
+            }
+        }
+
+        /* TikTok-like floating elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(45deg, #00f2ea, #69f9a1);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.1;
+            }
+            90% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+            
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .option-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements" id="floatingElements"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">AD FORMATS</div>
+            <h1>Choose Your Ad Format</h1>
+            <p class="subtitle">Select the ad format that best fits your marketing strategy</p>
+        </header>
+        
+        <div class="options-grid">
+            <div class="option-card" id="videoAd">
+                <div class="option-icon">🎬</div>
+                <h2 class="option-title">Video Ads</h2>
+                <p class="option-description">Engage your audience with compelling video content that tells your brand's story and drives conversions.</p>
+                <a href="#" class="btn pulse">Select Video Ads</a>
+            </div>
+            
+            <div class="option-card" id="bannerAd">
+                <div class="option-icon">📱</div>
+                <h2 class="option-title">Banner Ads</h2>
+                <p class="option-description">Increase brand visibility with strategically placed banner ads that capture attention without interrupting user experience.</p>
+                <a href="#" class="btn">Select Banner Ads</a>
+            </div>
+            
+            <div class="option-card" id="skipAd">
+                <div class="option-icon">⏭️</div>
+                <h2 class="option-title">Skipable Fullscreen Ads</h2>
+                <p class="option-description">Deliver impactful full-screen messages with the option to skip, respecting user preferences while maximizing reach.</p>
+                <a href="#" class="btn">Select Skipable Ads</a>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 AD FORMATS. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create floating elements
+        const floatingContainer = document.getElementById('floatingElements');
+        for (let i = 0; i < 20; i++) {
+            const element = document.createElement('div');
+            element.classList.add('floating-element');
+            element.style.left = `${Math.random() * 100}%`;
+            element.style.animationDelay = `${Math.random() * 15}s`;
+            element.style.width = `${10 + Math.random() * 20}px`;
+            element.style.height = element.style.width;
+            floatingContainer.appendChild(element);
+        }
+
+        // Add event listeners to redirect to appropriate pages
+        document.getElementById('videoAd').addEventListener('click', function() {
+            window.location.href = 'https://edirear.github.io/video';
+        });
+
+        document.getElementById('bannerAd').addEventListener('click', function() {
+            window.location.href = 'https://edirear.github.io/banner';
+        });
+
+        document.getElementById('skipAd').addEventListener('click', function() {
+            window.location.href = 'https://edirear.github.io/skip';
+        });
+
+        // Add click event to buttons as well
+        document.querySelectorAll('.btn').forEach((btn, index) => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (index === 0) {
+                    window.location.href = 'https://edirear.github.io/video';
+                } else if (index === 1) {
+                    window.location.href = 'https://edirear.github.io/banner';
+                } else if (index === 2) {
+                    window.location.href = 'https://edirear.github.io/skip';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
